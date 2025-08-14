@@ -1,0 +1,97 @@
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int left = 0;
+
+        for (int right = 0; right < nums.length; right++) {
+            if (nums[right] != 0) {
+                int temp = nums[right];
+                nums[right] = nums[left];
+                nums[left] = temp;
+                left++;
+            }
+        }        
+    }
+}
+
+
+
+Explanation
+
+✅ Input Example:
+Let's use this input array:
+
+int[] nums = {0, 1, 0, 3, 12};
+
+✅ Execution Flow & Explanation:
+
+int left = 0;
+We initialize a pointer left = 0.
+
+This tracks where to place the next non-zero.
+
+
+	for (int right = 0; right < nums.length; right++) {
+	Begin a loop with right going from 0 to nums.length - 1.
+
+	right pointer scans the whole array.
+
+Iteration Details:
+🔁 right = 0
+
+	if (nums[0] != 0)
+	nums[0] = 0 → this is false, so skip the inner block.
+
+	Nothing happens.
+
+	left still 0
+
+🔁 right = 1
+
+	if (nums[1] != 0) → 1 != 0 → true
+
+	int temp = nums[1];         // temp = 1
+	nums[1] = nums[0];          // nums[1] = 0
+	nums[0] = temp;             // nums[0] = 1
+	left++;                     // left becomes 1
+	Array becomes: [1, 0, 0, 3, 12]
+	We have swapped 1 into the correct spot (index 0).
+
+🔁 right = 2
+
+	if (nums[2] != 0) → 0 != 0 → false
+	Skip again.
+
+	left = 1 remains unchanged.
+
+🔁 right = 3
+
+	if (nums[3] != 0) → 3 != 0 → true
+
+	temp = nums[3];            // temp = 3
+	nums[3] = nums[1];         // nums[3] = 0
+	nums[1] = temp;            // nums[1] = 3
+	left++;                    // left = 2
+	Array becomes: [1, 3, 0, 0, 12]
+
+🔁 right = 4
+
+if (nums[4] != 0) → 12 != 0 → true
+
+	temp = nums[4];            // temp = 12
+	nums[4] = nums[2];         // nums[4] = 0
+	nums[2] = temp;            // nums[2] = 12
+	left++;                    // left = 3
+	Array becomes: [1, 3, 12, 0, 0]
+
+✅ Final State:
+After the loop finishes, the array has all non-zero elements in front and all zeros moved to the end without disturbing the order:
+	[1, 3, 12, 0, 0]
+
+✅ Summary of Pointer Movement:
+right	nums[right]		Action			left		Array State
+0		0				Skip				0		[0, 1, 0, 3, 12]
+1		1				Swap with 0		1		[1, 0, 0, 3, 12]
+2		0				Skip				1		[1, 0, 0, 3, 12]
+3		3				Swap with 0		2		[1, 3, 0, 0, 12]
+4		12				Swap with 0		3		[1, 3, 12, 0, 0]
+

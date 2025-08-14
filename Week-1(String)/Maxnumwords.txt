@@ -1,0 +1,45 @@
+class Solution {
+    public int mostWordsFound(String[] sentences) {
+        int max = 0;
+
+        // Loop through each sentence
+        for (int i = 0; i < sentences.length; i++) {
+            // Step 1: Split sentence into words using space (" ") as the delimiter
+            String[] words = sentences[i].split(" ");
+
+            // Step 2: Count number of words in this sentence
+            int temp = words.length;
+
+            // Step 3: Track the maximum word count found so far
+            max = Math.max(max, temp);
+        }
+
+        // Return the highest word count among all sentences
+        return max;
+    }
+
+    // Example to test the code
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+
+        // Example input:
+        String[] sentences = {
+            "I love programming",
+            "This is a sentence with seven words total",
+            "Short one",
+            "Java is fun"
+        };
+
+        /*
+         Breakdown:
+         - "I love programming"                     → 3 words
+         - "This is a sentence with seven words total" → 7 words ✅ (max)
+         - "Short one"                              → 2 words
+         - "Java is fun"                            → 3 words
+
+         So the max word count is: 7
+        */
+
+        System.out.println(sol.mostWordsFound(sentences)); // Output: 7
+    }
+}

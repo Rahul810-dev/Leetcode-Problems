@@ -1,0 +1,32 @@
+class Solution {
+    public int maximumWealth(int[][] accounts) {
+        /*
+         * Problem: Given a 2D array where each row represents a customer's bank accounts,
+         * return the maximum total wealth among all customers.
+         *
+         * Example walkthrough:
+         * Input: accounts = [
+         *   [1, 2, 3],  // customer 0 → wealth = 1+2+3 = 6
+         *   [3, 2, 1],  // customer 1 → wealth = 3+2+1 = 6
+         *   [4, 3, 1]   // customer 2 → wealth = 4+3+1 = 8
+         * ]
+         * Goal: Return the maximum wealth → max = 8
+         */
+
+        int max = 0;
+
+        for (int i = 0; i < accounts.length; i++) {
+            int temp = 0;
+
+            // Sum up the wealth of customer i
+            for (int j = 0; j < accounts[i].length; j++) {
+                temp += accounts[i][j];
+            }
+
+            // Compare with current max
+            max = Math.max(temp, max);
+        }
+
+        return max;
+    }
+}

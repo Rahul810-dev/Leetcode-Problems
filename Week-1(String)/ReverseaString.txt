@@ -1,0 +1,19 @@
+public void reverseString(char[] s) {
+    int i = 0, j = s.length - 1;
+
+    // Example walkthrough:
+    // Input: ["h","e","l","l","o"]
+    // Initial: i = 0, j = 4
+    // Step 1: Swap s[0] ('h') and s[4] ('o') -> ["o","e","l","l","h"], i=1, j=3
+    // Step 2: Swap s[1] ('e') and s[3] ('l') -> ["o","l","l","e","h"], i=2, j=2
+    // Loop ends as i >= j
+    // Output: ["o","l","l","e","h"]
+
+    while (i < j) {
+        char tmp = s[i];
+        s[i] = s[j];
+        s[j] = tmp;
+        i++;
+        j--;
+    }
+}

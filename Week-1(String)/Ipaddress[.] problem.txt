@@ -1,0 +1,34 @@
+class Solution {
+    public String defangIPaddr(String address) {
+        StringBuilder str = new StringBuilder(); // Step 1: Create an empty StringBuilder to build the result
+
+        for (char c : address.toCharArray()) {   // Step 2: Convert the input string into characters, and loop through each one
+            switch (c) {
+                case '.':                        // Step 3: If the character is a dot (.)
+                    str.append("[.]");           // Replace it with "[.]" and add to result
+                    break;
+                default:                         // Step 4: For any other character (like numbers)
+                    str.append(c);               // Just add the character as-is to the result
+            }
+        }
+
+        return str.toString(); // Step 5: Convert the StringBuilder back into a String and return it
+    }
+}
+
+
+Explanation:
+
+Input:
+address = "1.1.1.1"
+
+→ Loop steps:
+- '1' → added as is → "1"
+- '.' → replaced with "[.]" → "1[.]"
+- '1' → added → "1[.]1"
+- '.' → "[.]" → "1[.]1[.]"
+- '1' → → "1[.]1[.]1"
+- '.' → → "1[.]1[.]1[.]"
+- '1' → → "1[.]1[.]1[.]1"
+
+Final Output: "1[.]1[.]1[.]1"

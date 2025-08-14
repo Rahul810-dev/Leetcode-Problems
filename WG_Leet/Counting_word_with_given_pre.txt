@@ -1,0 +1,38 @@
+class Solution {
+    public int prefixCount(String[] words, String pref) {
+        int res = 0; // Counter to store how many words start with 'pref'
+
+        // Loop through each word in the words array
+        for (int i = 0; i < words.length; i++) {
+            String s1 = words[i]; // Pick the current word
+
+            // Check if the current word starts with the given prefix
+            if (s1.startsWith(pref)) {
+                res++; // If yes, increase the counter
+            }
+        }
+        return res; // Return the total count
+    }
+
+    // Example usage:
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+
+        // Example array of words
+        String[] words = {"apple", "app", "application", "bat", "apply"};
+        String pref = "app"; // The prefix we want to check
+
+        /*
+          Step-by-step:
+          words[0] = "apple"       -> starts with "app"? Yes -> res = 1
+          words[1] = "app"         -> starts with "app"? Yes -> res = 2
+          words[2] = "application" -> starts with "app"? Yes -> res = 3
+          words[3] = "bat"         -> starts with "app"? No  -> res = 3
+          words[4] = "apply"       -> starts with "app"? Yes -> res = 4
+        */
+
+        int result = sol.prefixCount(words, pref);
+        System.out.println("Number of words starting with '" + pref + "': " + result);
+        // Output: Number of words starting with 'app': 4
+    }
+}
